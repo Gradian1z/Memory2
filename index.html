@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memory Timeline ❤️</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ============================================ -->
+    <!-- SCROLL PROGRESS BAR                          -->
+    <!-- ============================================ -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- ============================================ -->
+    <!-- CURSOR EFFECT                                -->
+    <!-- ============================================ -->
+    <div class="cursor" id="cursor"></div>
+    <div class="cursor-follower" id="cursorFollower"></div>
+
+    <!-- ============================================ -->
+    <!-- LOADING SCREEN                               -->
+    <!-- ============================================ -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-content">
+            <p class="loading-text line-1">"ทุกความทรงจำ..."</p>
+            <p class="loading-text line-2">"เริ่มต้นจากการได้เจอเธอ"</p>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- HERO SECTION                                 -->
+    <!-- ============================================ -->
+    <section class="hero-section" id="heroSection">
+        <div class="hero-overlay"></div>
+        <div class="hero-bg-gradient"></div>
+        <div class="hero-particles" id="heroParticles"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">สวัสดีไอไก่</h1>
+            <p class="hero-subtitle">เว็บไซต์นี้ถูกสร้างขึ้นเพื่อติวเตอร์ ❤️</p>
+            <button class="hero-btn" id="startBtn">เริ่มการเดินทาง</button>
+        </div>
+        <div class="scroll-indicator">
+            <span>เลื่อนลง</span>
+            <div class="scroll-arrow"></div>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- MAIN CONTENT                                 -->
+    <!-- ============================================ -->
+    <main class="main-content" id="mainContent">
+
+        <!-- ========================================= -->
+        <!-- 10 REASONS SECTION (แทน Timeline)        -->
+        <!-- ========================================= -->
+        <section class="reasons-section section" id="reasonsSection">
+            <h2 class="section-title"9 เหตุผลที่รักเธอ</h2>
+            <p class="section-subtitle">9 ข้อที่ทำให้หัวใจฉันเต้นเพื่อเธอ</p>
+
+            <div class="reasons-grid" id="reasonsGrid">
+                <!-- Reasons cards rendered by JS -->
+            </div>
+        </section>
+
+        <!-- ========================================= -->
+        <!-- GALLERY SECTION                           -->
+        <!-- ========================================= -->
+        <section class="gallery-section section" id="gallerySection">
+            <h2 class="section-title">แกลเลอรี่ความทรงจำ</h2>
+            <p class="section-subtitle">ภาพถ่ายแห่งความรัก</p>
+
+            <div class="gallery-grid" id="galleryGrid">
+                <!-- Gallery items rendered by JS -->
+            </div>
+
+            <!-- Lightbox -->
+            <div class="lightbox" id="lightbox">
+                <span class="lightbox-close">&times;</span>
+                <div class="lightbox-content">
+                    <img src="" alt="" class="lightbox-img" id="lightboxImg">
+                    <div class="lightbox-info">
+                        <p class="lightbox-date" id="lightboxDate"></p>
+                        <p class="lightbox-caption" id="lightboxCaption"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================= -->
+        <!-- MUSIC SECTION                             -->
+        <!-- ========================================= -->
+        <section class="music-section section" id="musicSection">
+            <h2 class="section-title">เพลงของเรา</h2>
+
+            <div class="music-card">
+                <div class="music-cover" id="musicCoverContainer">
+                    <div class="music-cover-gradient"></div>
+                    <img src="assets/images/music-cover.jpg" alt="เพลงของเรา" id="musicCover">
+                </div>
+                <div class="music-info">
+                    <h3 class="music-title" id="musicTitle">ชื่อเพลง</h3>
+                    <p class="music-artist" id="musicArtist">ศิลปิน</p>
+                    <div class="music-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+                        <div class="progress-time">
+                            <span id="currentTime">0:00</span>
+                            <span id="totalTime">0:00</span>
+                        </div>
+                    </div>
+                    <button class="music-play-btn" id="musicPlayBtn">
+                        <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor">
+                            <polygon points="5,3 19,12 5,21" id="playIcon"/>
+                            <rect x="6" y="4" width="4" height="16" rx="1" class="pause-icon" style="display:none;"/>
+                            <rect x="14" y="4" width="4" height="16" rx="1" class="pause-icon" style="display:none;"/>
+                        </svg>
+                    </button>
+                </div>
+                <p class="music-message">"อยากให้มันคงเดิมแบบนี้"</p>
+            </div>
+        </section>
+
+        <!-- ========================================= -->
+        <!-- LOVE COUNTER                              -->
+        <!-- ========================================= -->
+        <section class="counter-section section" id="counterSection">
+            <h2 class="section-title">วันครบรอบ 06/06/66</h2>
+            <div class="counter-container">
+                <div class="counter-item">
+                    <span class="counter-number" id="daysCount">000</span>
+                    <span class="counter-label">วัน</span>
+                </div>
+                <div class="counter-item">
+                    <span class="counter-number" id="hoursCount">00</span>
+                    <span class="counter-label">ชั่วโมง</span>
+                </div>
+                <div class="counter-item">
+                    <span class="counter-number" id="minutesCount">00</span>
+                    <span class="counter-label">นาที</span>
+                </div>
+                <div class="counter-item">
+                    <span class="counter-number" id="secondsCount">00</span>
+                    <span class="counter-label">วินาที</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================= -->
+        <!-- MEMORY CARDS SECTION                      -->
+        <!-- ========================================= -->
+        <section class="memory-cards-section section" id="memoryCardsSection">
+            <h2 class="section-title">ความทรงจำพิเศษ</h2>
+            <p class="section-subtitle">เรื่องราวที่เราจะไม่มีวันลืม</p>
+
+            <div class="memory-cards-grid" id="memoryCardsGrid">
+                <!-- Memory cards rendered by JS -->
+            </div>
+
+            <!-- Memory Modal -->
+            <div class="memory-modal" id="memoryModal">
+                <div class="memory-modal-content">
+                    <span class="memory-modal-close">&times;</span>
+                    <div class="memory-modal-body">
+                        <h3 class="memory-modal-title" id="memoryModalTitle"></h3>
+                        <p class="memory-modal-date" id="memoryModalDate"></p>
+                        <div class="memory-modal-image" id="memoryModalImageWrapper">
+                            <img src="" alt="" id="memoryModalImage" style="display:none;">
+                        </div>
+                        <p class="memory-modal-desc" id="memoryModalDesc"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================= -->
+        <!-- LOVE LETTER SECTION                       -->
+        <!-- ========================================= -->
+        <section class="letter-section section" id="letterSection">
+            <h2 class="section-title">จดหมายรัก</h2>
+
+            <div class="envelope-wrapper" id="envelopeWrapper">
+                <div class="envelope-shadow"></div>
+                <div class="envelope" id="envelope">
+                    <div class="envelope-back"></div>
+                    <div class="envelope-flap" id="envelopeFlap"></div>
+                    <div class="envelope-flap-inner"></div>
+                    <div class="envelope-body">
+                        <div class="envelope-heart">💖</div>
+                        <div class="envelope-ribbon"></div>
+                    </div>
+                    <div class="wax-seal">
+                        <span class="wax-seal-icon">❤️</span>
+                        <div class="wax-seal-drip"></div>
+                    </div>
+                    <div class="letter-content" id="letterContent">
+                        <div class="letter-paper">
+                            <h3 class="letter-heading">ถึงเธอ,</h3>
+                            <p class="letter-text" id="letterText">
+                                <!-- Letter text will be rendered by JS -->
+                            </p>
+                            <p class="letter-signature">รักเต้อที่สุด 💕</p>
+                        </div>
+                    </div>
+                </div>
+                <p class="envelope-hint">💌 กดที่ซองเพื่ออ่าน</p>
+            </div>
+        </section>
+
+        <!-- ========================================= -->
+        <!-- FINAL SECTION                             -->
+        <!-- ========================================= -->
+        <section class="final-section section" id="finalSection">
+            <div class="starfield" id="starfield"></div>
+            <div class="shooting-stars" id="shootingStars"></div>
+
+            <div class="final-content">
+                <h2 class="final-title">ขอบคุณที่เข้ามาในชีวิต</h2>
+                <div class="final-lines">
+                    <p class="final-line">"อดีตคือความทรงจำ"</p>
+                    <p class="final-line">"ปัจจุบันคือความสุข"</p>
+                    <p class="final-line">"อนาคตคือสิ่งที่เราอยากสร้างไปด้วยกัน"</p>
+                </div>
+                <button class="hero-btn restart-btn" id="restartBtn">ย้อนดูอีกครั้ง</button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ============================================ -->
+    <!-- FLOATING HEARTS CONTAINER                    -->
+    <!-- ============================================ -->
+    <div class="floating-hearts" id="floatingHearts"></div>
+
+    <!-- ============================================ -->
+    <!-- BACK TO TOP BUTTON                           -->
+    <!-- ============================================ -->
+    <button class="back-to-top" id="backToTop">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="18,15 12,9 6,15"/>
+        </svg>
+    </button>
+
+    <!-- ============================================ -->
+    <!-- AUDIO ELEMENT (hidden)                       -->
+    <!-- ============================================ -->
+    <audio id="audioPlayer" loop></audio>
+
+    <!-- Script -->
+    <script src="script.js"></script>
+</body>
+</html>
